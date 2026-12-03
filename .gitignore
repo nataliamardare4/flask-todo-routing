@@ -1,0 +1,5 @@
+﻿med_ambiente/
+__pycache__/
+*.pyc
+.env
+es_flask.py
