@@ -1,4 +1,4 @@
-﻿from flask import Flask
+﻿from flask import Flask, redirect, url_for, abort
 
 app = Flask(__name__)
 
@@ -12,3 +12,13 @@ TASKS = {
 @app.route("/tasks/")
 def lista_tasks():
     return "<h1>Elenco dei task</h1>"
+
+@app.route("/vecchia-lista")
+def rediriczionare():
+    return redirect(url_for("lista_tasks"), code=301)
+
+@app.route("/task/<int:id>")
+def tasks(id):
+    if id not in TASKS:
+        abort(404)
+    return TASKS[id]
