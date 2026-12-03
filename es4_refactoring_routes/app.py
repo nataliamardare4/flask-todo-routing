@@ -1,4 +1,4 @@
-﻿from flask import Flask
+﻿from flask import Flask, url_for, abort, request
 
 app = Flask(__name__)
 
@@ -14,26 +14,27 @@ def index():
     # Problema 1: URL scritti a mano (hard-coded) nei link
     return (
         "<h1>Todo List</h1>"
-        '<a href="/tasks">Vedi tutti i task</a> | '
-        '<a href="/task/1">Apri task #1</a>'
+        f'<a href="{url_for("tasks_pagina")}">Vedi tutti i task</a> | '
+        f'<a href="{url_for("dettaglio_task", id=1)}"> Apri task #1</a>'
     )
 
 
 # Problema 2: due route separate con logica quasi identica invece di defaults
-@app.route("/tasks")
-def tasks_prima_pagina():
-    return "<h1>Elenco task — Pagina 1</h1>"
-
-
+@app.route("/tasks", defaults={"pagina":1})
 @app.route("/tasks/pagina/<int:pagina>")
 def tasks_pagina(pagina):
     return f"<h1>Elenco task — Pagina {pagina}</h1>"
 
 
-# Problema 3: manca il converter int (quindi id arriva come str e il confronto fallisce!)
+# Problema 3: manca il converter int (quindi id arriva come 
+# str e il confronto fallisce!)
 # Problema 4: se il task non esiste, restituisce una stringa 200 invece di abort(404)
-@app.route("/task/<id>")
+@app.route("/task/<int:id>")
 def dettaglio_task(id):
     if id in TASKS:
         return f"<h1>Task #{id}</h1><p>{TASKS[id]}</p>"
-    return "Task non trovato!"
+    abort(404)
+
+@app.route("/task/nuovo", methods=["GET", "POST"])
+def nuovo_task():
+    return f"<h1>Form nuovo task</h1><p>Methodo: {request.method}</p>"
