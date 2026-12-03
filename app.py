@@ -26,5 +26,6 @@ def tasks():
 
 
 @app.route("/task/<int:id>")
+@app.route("/tasks/<int:id>")
 def task(id):
     return f"<h1>Task #{id}</h1><p>Tipo di id: {type(id).__name__}</p>"
