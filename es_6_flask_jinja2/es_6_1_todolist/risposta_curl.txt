@@ -1,0 +1,29 @@
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.12.0
+Date: Mon, 07 Dec 2026 15:53:48 GMT
+Content-Disposition: inline; filename=style.css
+Content-Type: text/css; charset=utf-8
+Content-Length: 259
+Last-Modified: Mon, 07 Dec 2026 15:48:51 GMT
+Cache-Control: no-cache
+ETag: "1796658531.9296975-259-2582852545"
+Date: Mon, 07 Dec 2026 15:53:48 GMT
+Accept-Ranges: bytes
+Connection: close
+
+body {
+    margin: 24px;
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+}
+
+nav {
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #cccccc;
+}
+
+nav a {
+    margin-right: 16px;
+    text-decoration: none;
+}
