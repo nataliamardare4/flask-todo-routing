@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="it">
+<head>
+    <meta charset="utf-8">
+    <title>Nuovo task</title>
+</head>
+<body>
+    <h1>Nuovo task</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <ul>
+            {% for categoria, messaggio in messages %}
+                <li class="flash-{{ categoria }}">{{ messaggio }}</li>
+            {% endfor %}
+            </ul>
+        {% endif %}
+    {% endwith %}
+
+    <form action="{{ url_for('nuova') }}" method="post">
+        <label for="titolo">Titolo:</label>
+        <input id="titolo" type="text" name="titolo">
+        <button type="submit">Salva</button>
+    </form>
+
+    <p><a href="{{ url_for('elenco') }}">Torna all'elenco</a></p>
+</body>
+</html>
