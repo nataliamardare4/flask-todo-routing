@@ -2,6 +2,8 @@ from flask import Flask, redirect, flash, render_template, request, url_for
 
 app = Flask(__name__)
 
+app.secret_key = "chiave-sviluppo-locale"
+
 tasks = []
 
 
