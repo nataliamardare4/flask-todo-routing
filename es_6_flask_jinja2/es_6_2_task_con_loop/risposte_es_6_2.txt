@@ -1,0 +1,92 @@
+Conclusioni:
+Tutte le verifiche su Flask, Jinja2 e asset statici hanno restituito esito
+positivo (HTTP 200 OK), confermando il corretto funzionamento della
+navigazione, dei filtri, della numerazione con loop.index e della gestione
+della lista vuota con ?vuota=1.
+
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.12.0
+Date: Tue, 08 Dec 2026 05:52:10 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 504
+Connection: close
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About -  | APP Todo</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+    </nav>
+    <main>
+
+    <h1>Informazioni</h1>
+    <p>Questa pagina descrive il progetto e l'uso dell'ereditarietà dei template in Flask.</p>
+
+    </main>
+</body>
+</html>
+
+C:\Users\User>curl.exe -i http://127.0.0.1:5000/static/style.css
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.12.0
+Date: Tue, 08 Dec 2026 05:57:17 GMT
+Content-Disposition: inline; filename=style.css
+Content-Type: text/css; charset=utf-8
+Content-Length: 648
+Last-Modified: Tue, 08 Dec 2026 05:55:30 GMT
+Cache-Control: no-cache
+ETag: "1796709330.4093976-648-2715760059"
+Date: Tue, 08 Dec 2026 05:57:17 GMT
+Accept-Ranges: bytes
+Connection: close
+
+body {
+    margin: 28px auto;
+    max-width: 720px;
+    padding: 0 16px;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: #222222;
+    background-color: #fafafa;
+}
+
+nav {
+    padding-bottom: 12px;
+    margin-bottom: 24px;
+    border-bottom: 2px solid #d0d7de;
+}
+
+nav a {
+    margin-right: 18px;
+    text-decoration: none;
+    font-weight: bold;
+    color: #0969da;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+ul {
+    padding-left: 20px;
+}
+
+li {
+    margin-bottom: 10px;
+}
+
+.completato {
+    color: #57606a;
+    text-decoration: line-through;
+}
+
+.da-fare {
+    color: #1f2328;
+}
