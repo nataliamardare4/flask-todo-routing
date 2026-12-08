@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% for "micros.html" import card_task  %}
+{% block titolo %}Home - {{ super() }}{% endblock titolo %}
+
+{% block contenuto %}
+    <h1>{{ "elenco task"| upper}} ({{ tasks|length }})</h1>
+
+    {% for task in tasks %}
+        {{ card_task(task)}}
+    {% else %}
+        <p>Nessun task</p>
+    {% endfor %}
+{% endblock contenuto %}
+
+
