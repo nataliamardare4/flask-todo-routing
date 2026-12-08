@@ -16,8 +16,10 @@ def nuova():
         titolo = request.form.get("titolo", "").strip()
         if titolo:
             tasks.append({"titolo": titolo, "completato": False})
-            # BUG DIDATTICO: risponde direttamente con render_template dopo una POST!
-            return render_template("elenco.html", tasks=tasks)
+            flash("Task aggiunto!", "success")
+            return redirect(url_for("elenco"))
+        flash("Inserisci un titolo valido.", "error")
+        return redirect(url_for("nuova"))
     return render_template("nuova.html")
 
 if __name__ == "__main__":
