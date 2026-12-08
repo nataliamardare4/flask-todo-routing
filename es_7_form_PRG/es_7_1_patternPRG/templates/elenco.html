@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="it">
+<head>
+    <meta charset="utf-8">
+    <title>Todo List</title>
+</head>
+<body>
+    <h1>Todo List</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <ul>
+            {% for categoria, messaggio in messages %}
+                <li class="flash-{{ categoria }}">{{ messaggio }}</li>
+            {% endfor %}
+            </ul>
+        {% endif %}
+    {% endwith %}
+
+    <p><a href="{{ url_for('nuova') }}">Aggiungi task</a></p>
+
+    <ul>
+    {% for task in tasks %}
+        <li>{{ loop.index }}. {{ task.titolo }}</li>
+    {% else %}
+        <li>Nessun task</li>
+    {% endfor %}
+    </ul>
+</body>
+</html>
