@@ -1,0 +1,6 @@
+Verifica da terminale con curl.exe (08/12/2026 - Esercizio 4):
+- GET http://127.0.0.1:5000/about/ -> HTTP/1.1 200 OK (Content-Length: 1288)
+- GET http://127.0.0.1:5000/?cerca=script -> HTTP 200, "Task da fare trovati: 1",
+  card #2 renderizzata con auto-escaping (&lt;script&gt;alert(&#39;XSS&#39;)&lt;/script&gt;)
+- GET http://127.0.0.1:5000/?cerca=inesistente -> HTTP 200, "Task da fare trovati: 0"
+  e messaggio "Nessun task da fare corrisponde ai criteri" ({% else %})
