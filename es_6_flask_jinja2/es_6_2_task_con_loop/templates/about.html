@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block titolo %}About - {{ super() }}{% endblock %}
+
+{% block contenuto %}
+    <h1>Informazioni sul progetto</h1>
+    <p>Questa pagina descrive l'esercizio Todo List con Flask e template Jinja2.</p>
+
+    <h2>Cosa viene testato</h2>
+    <ul>
+        <li>Ereditarietà dei template con <code>base.html</code> e <code>{{ "{{ super() }}" }}</code>.</li>
+        <li>Gestione della query string <code>?vuota=1</code> sulla route principale.</li>
+        <li>Uso di filtri (<code>|upper</code>, <code>|length</code>), <code>loop.index</code> e blocco <code>{% raw %}{% else %}{% endraw %}</code>.</li>
+    </ul>
+{% endblock %}
