@@ -1,0 +1,6 @@
+Verifica da terminale con curl.exe (08/12/2026):
+- GET http://127.0.0.1:5000/ -> HTTP/1.1 200 OK (text/html; charset=utf-8)
+- GET http://127.0.0.1:5000/?vuota=1 -> HTTP 200, titolo "Home - Es-6-3 | Todo APP",
+  intestazione "ELENCO TASK (0)" e messaggio "Nessun task" nel blocco contenuto
+- GET http://127.0.0.1:5000/about/ -> HTTP/1.1 200 OK (text/html; charset=utf-8)
+- GET http://127.0.0.1:5000/static/style.css -> HTTP/1.1 200 OK (text/css; charset=utf-8)
