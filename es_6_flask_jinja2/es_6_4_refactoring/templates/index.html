@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% from "micros.html" import card_task %}
+
+{% block titolo %}Ricerca e Task - {{ super() }}{% endblock titolo %}
+
+{% block contenuto %}
+    <h1>Ricerca: {{ cerca if cerca else "Tutti i task da fare" }}</h1>
+    <p>Task da fare trovati: {{ tasks|length }}</p>
+
+    {% for task in tasks %}
+        {{ card_task(task) }}
+    {% else %}
+        <p>Nessun task da fare corrisponde ai criteri</p>
+    {% endfor %}
+{% endblock contenuto %}
