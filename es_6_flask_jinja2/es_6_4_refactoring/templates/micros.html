@@ -1,0 +1,7 @@
+{% macro card_task(task) %}
+<article class="card">
+    <p><strong>#{{ task.id }} - {{ task.titolo }}</strong></p>
+    <p>Nota: {{ task.nota|default("Nessuna nota") }}</p>
+    <p>Stato: {{ task.completato | etichetta_stato }}</p>
+</article>
+{% endmacro %}
