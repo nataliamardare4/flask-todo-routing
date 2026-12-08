@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block titolo %}Home - {{ super() }}{% endblock %}
+
+{% block contenuto %}
+    <h1>Lista cose da fare</h1>
+    {% if tasks %}
+        <ul>
+            {% for task in tasks %}
+                <li>
+                    {{ loop.index }}. {{ task.titolo}}
+                    {% if task.completato %}
+                        (completato)
+                    {% else %}
+                        (da fare)
+                    {% endif%}
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Nessun task</p>
+    {% endif %}
+{% endblock %}
