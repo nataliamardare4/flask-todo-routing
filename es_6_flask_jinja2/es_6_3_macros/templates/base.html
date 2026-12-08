@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{%block titolo %}Es-6-3 | Todo APP{% endblock%}</title>
-    <link rel="stylesheet" href="{{ url_for('statis', filename='style.css')}}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css')}}">
 </head>
 <body>
     <nav>
@@ -12,7 +12,7 @@
         <a href="{{ url_for('about')}}">About</a>
     </nav>
     <main>
-        {% {% block contenuto %}{% endblock contenuto %}%}
+        {% block contenuto %}{% endblock contenuto %}
     </main>
     
 </body>
