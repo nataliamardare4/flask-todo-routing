@@ -1,0 +1,7 @@
+Verifica pattern PRG e flash() (08/12/2026 - es_7_1):
+- Senza secret_key: chiamata a flash() solleva RuntimeError ("The session is
+  unavailable because no secret key was set") con HTTP 500 durante la POST.
+- Con app.secret_key impostata e redirect(url_for("elenco")) dopo la POST:
+  il submit reindirizza su GET / (HTTP 200), mostra il messaggio flash una
+  sola volta e i successivi refresh (F5) eseguono solo GET / senza
+  duplicare i task.
