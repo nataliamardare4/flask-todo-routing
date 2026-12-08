@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block titolo %}About - {{ super() }}{% endblock %}
+
+{% block contenuto %}
+    <h1>Informazioni sul progetto</h1>
+    <p>Questa pagina descrive l'applicazione Todo List sviluppata con Flask e template Jinja2.</p>
+
+    <h2>Funzionalità implementate</h2>
+    <ul>
+        <li>Ereditarietà dei template con <code>base.html</code> e <code>{% raw %}{{ super() }}{% endraw %}</code>.</li>
+        <li>Gestione della query string <code>?vuota=1</code> sulla route principale.</li>
+        <li>Uso di filtri built-in (<code>|upper</code>, <code>|length</code>, <code>|default</code>) e blocco <code>{% raw %}{% else %}{% endraw %}</code>.</li>
+        <li>Separazione del markup delle card nella macro riutilizzabile <code>card_task</code> in <code>micros.html</code>.</li>
+        <li>Filtro personalizzato <code>|etichetta_stato</code> registrato in <code>app.py</code> con <code>@app.template_filter</code>.</li>
+    </ul>
+{% endblock %}
