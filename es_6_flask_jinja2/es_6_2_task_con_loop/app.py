@@ -12,9 +12,9 @@ TASKS = [
 def index():
     vuota = request.args.get("vuota") == "1"
     tasks_da_mostrare = [] if vuota else TASKS
-    return render_template("index.html", task=tasks_da_mostrare)
+    return render_template("index.html", tasks=tasks_da_mostrare)
 
-@app.route("/about/")
+@app.route("/about")
 def about():
     return render_template("about.html")
 
