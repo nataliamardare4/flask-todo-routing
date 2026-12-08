@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block titolo %}About - {{ super() }}{% endblock titolo %}
+
+{% block contenuto %}
+    <h1>Informazioni sul progetto</h1>
+    <p>Applicazione Todo List sviluppata con Flask e template Jinja2, rifattorizzata per separare logica, presentazione e sicurezza.</p>
+
+    <h2>Riepilogo refactoring (Esercizi 3 e 4)</h2>
+    <ul>
+        <li>Ereditarietà da <code>base.html</code> con <code>{% raw %}{{ super() }}{% endraw %}</code>, navigazione con <code>url_for()</code> e stile in <code>/static/style.css</code>.</li>
+        <li>Filtraggio dei task da fare e ricerca testuale (<code>cerca</code>) spostati nella view <code>index()</code> in Python.</li>
+        <li>Auto-escaping attivo su dati e parametri (niente <code>|safe</code>) per neutralizzare stringhe come <code>&lt;script&gt;</code>.</li>
+        <li>Blocchi Jinja2 chiusi correttamente, gestione del caso vuoto con <code>{% raw %}{% else %}{% endraw %}</code> e riuso della macro <code>card_task</code> con filtro <code>|etichetta_stato</code>.</li>
+    </ul>
+{% endblock contenuto %}
