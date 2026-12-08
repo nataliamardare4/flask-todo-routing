@@ -21,12 +21,16 @@ def index():
         if cerca_lower and cerca_lower not in task["titolo"].lower():
             continue
         risultati.append(task)
-        
-    return render_template("lista_brutta.html", tasks=risultati, cerca=cerca)
+    conteggio=len(risultati)
+    return render_template("index.html", tasks=risultati, cerca=cerca, conteggio=conteggio)
 
 @app.route("/about/")
 def about():
     return render_template("about.html")
+
+@app.template_filter("etichetta_stato")
+def etichetta_stato(completato):
+    return "Completato" if completato else "Da fare"
 
 if __name__ == "__main__":
     app.run(debug=True)
