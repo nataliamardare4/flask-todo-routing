@@ -1,4 +1,4 @@
-from flask import Flask, render_template
+from flask import Flask, render_template, request
 
 app = Flask(__name__)
 
@@ -10,7 +10,9 @@ TASKS = [
 
 @app.route("/")
 def index():
-    return render_template("index.html", task=TASKS)
+    vuota = request.args.get("vuota") == "1"
+    tasks_da_mostrare = [] if vuota else TASKS
+    return render_template("index.html", task=tasks_da_mostrare)
 
 @app.route("/about/")
 def about():
