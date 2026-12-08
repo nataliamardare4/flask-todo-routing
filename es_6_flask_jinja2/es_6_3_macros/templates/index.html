@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% for "micros.html" import card_task  %}
+{% from "micros.html" import card_task  %}
 {% block titolo %}Home - {{ super() }}{% endblock titolo %}
 
 {% block contenuto %}
