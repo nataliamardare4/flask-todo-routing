@@ -4,18 +4,19 @@
 
 {% block contenuto %}
     <h1>{{ "elenco task"|upper }} ({{ tasks|length }})</h1>
+
     <ul>
         {% for task in tasks %}
-            <li>
-                {{ loop.index }}. {{ task.titolo}}
+            <li class="{% if task.completato %}completato{% else %}da-fare{% endif %}">
+                {{ loop.index }}. {{ task.titolo }} -
                 {% if task.completato %}
                     Completato
                 {% else %}
                     Da fare
-                {% endif%}
+                {% endif %}
             </li>
         {% else %}
             <p>Nessun task</p>
-        {% endif %}
+        {% endfor %}
     </ul>
 {% endblock %}
